@@ -1,0 +1,209 @@
+/* Foreverhome's brochure: the game's own palette (game/view/palette.gd), a night by the hearth.
+   Self-contained: no fonts, scripts, or anything else from other sites. */
+
+@font-face { font-family: "Jersey 15"; src: url("fonts/Jersey15-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Jersey 25"; src: url("fonts/Jersey25-Regular.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --night: #1b2338;
+  --night-2: #27304a;
+  --dusk: #5a3f4f;
+  --ember-sky: #b8673a;
+  --parchment: #f7ecd0;
+  --parchment-2: #e9d8b0;
+  --wood: #7a4a26;
+  --wood-dark: #4f2f18;
+  --honey: #e2a95c;
+  --honey-hi: #efbd76;
+  --ink: #3a2718;
+  --muted: #7d6548;
+  --hearth: #c2541a;
+  --leaf: #3e7d2e;
+  --lamplight: #ffd27a;
+  --cream: #f3e6c4;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--night); }
+
+body {
+  margin: 0;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 190, 110, 0.06), transparent 70%),
+    linear-gradient(var(--night-2), var(--night) 40%, #161c2d);
+  font-family: "Jersey 15", ui-rounded, system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1.32;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+a { color: var(--hearth); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: #a2410f; }
+
+h1, h2, h3 { font-family: "Jersey 25", "Jersey 15", system-ui, sans-serif; font-weight: normal; margin: 0 0 0.4em; }
+h2 { font-size: 36px; color: var(--hearth); }
+h3 { font-size: 26px; color: var(--ink); }
+.on-night { color: var(--lamplight); text-align: center; text-shadow: 0 0 18px rgba(255, 190, 90, 0.35); }
+
+/* --- the night sky and the cottage --------------------------------------------------------- */
+
+.night {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 20px 0;
+  text-align: center;
+  background: linear-gradient(#141a2c 0%, var(--night) 30%, var(--night-2) 48%, var(--dusk) 62%, var(--ember-sky) 74%, #4a3540 88%, var(--night-2) 100%);
+}
+
+.stars, .stars-2 {
+  position: absolute; inset: 0 0 30% 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff8e0, transparent),
+    radial-gradient(1px 1px at 90px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 20px, #ffeebb, transparent),
+    radial-gradient(1px 1px at 230px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 300px 60px, #fff4cc, transparent),
+    radial-gradient(1px 1px at 50px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 270px 170px, #fff, transparent);
+  background-size: 340px 200px;
+  opacity: 0.8;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+.stars-2 { background-size: 470px 260px; background-position: 120px 40px; opacity: 0.5; animation-duration: 7s; animation-delay: -3s; }
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.9; } }
+
+.hero { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding-bottom: 92px; }
+
+.cottage { position: relative; width: 224px; height: 224px; margin: 0 auto 8px; }
+.cottage .icon { position: relative; z-index: 1; width: 224px; height: 224px; border-radius: 34px;
+  box-shadow: 0 0 0 4px var(--wood), 0 0 0 7px var(--honey), 0 18px 40px rgba(0, 0, 0, 0.5); }
+.cottage .glow { position: absolute; z-index: 2; left: 40%; top: 67%; width: 80px; height: 80px; margin: -40px 0 0 -40px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, 0.75), rgba(255, 170, 60, 0.25) 45%, transparent 70%);
+  mix-blend-mode: screen; animation: hearth 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes hearth { 0%, 100% { opacity: 0.7; transform: scale(1); } 40% { opacity: 1; transform: scale(1.12); } 70% { opacity: 0.8; transform: scale(0.96); } }
+
+/* smoke from the chimney, in whole pixels like the icon's own */
+.puff { position: absolute; z-index: 2; left: 64%; top: 22%; width: 14px; height: 14px; background: #d9d4cc; opacity: 0;
+  animation: rise 6s linear infinite; }
+.puff.p2 { animation-delay: 2s; width: 10px; height: 10px; }
+.puff.p3 { animation-delay: 4s; width: 12px; height: 12px; }
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 0.85; }
+  100% { transform: translate(34px, -110px); opacity: 0; }
+}
+
+h1 { font-family: "Jersey 25", system-ui, sans-serif; font-size: 92px; line-height: 1; color: #fdf3d8;
+  margin: 22px 0 0; letter-spacing: 1px;
+  text-shadow: 5px 0px 0 #2a1a10, -5px 0px 0 #2a1a10, 0px 5px 0 #2a1a10, 0px -5px 0 #2a1a10, 5px 5px 0 #2a1a10, -5px 5px 0 #2a1a10, 5px -5px 0 #2a1a10, -5px -5px 0 #2a1a10, 5px 2px 0 #2a1a10, -5px 2px 0 #2a1a10, 5px -3px 0 #2a1a10, -5px -3px 0 #2a1a10, 2px 5px 0 #2a1a10, -3px 5px 0 #2a1a10, 2px -5px 0 #2a1a10, -3px -5px 0 #2a1a10, 0 8px 18px rgba(0, 0, 0, 0.45); }
+.tagline { font-family: "Jersey 25", system-ui, sans-serif; font-size: 32px; color: #fdf3d8; margin: 10px 0 30px;
+  text-shadow: 3px 0px 0 #2a1a10, -3px 0px 0 #2a1a10, 0px 3px 0 #2a1a10, 0px -3px 0 #2a1a10, 3px 3px 0 #2a1a10, -3px 3px 0 #2a1a10, 3px -3px 0 #2a1a10, -3px -3px 0 #2a1a10, 3px 1px 0 #2a1a10, -3px 1px 0 #2a1a10, 3px -2px 0 #2a1a10, -3px -2px 0 #2a1a10, 1px 3px 0 #2a1a10, -2px 3px 0 #2a1a10, 1px -3px 0 #2a1a10, -2px -3px 0 #2a1a10; }
+
+.btn { display: inline-block; font-family: "Jersey 25", system-ui, sans-serif; font-size: 26px; color: var(--ink); text-decoration: none;
+  background: var(--honey); border: 3px solid var(--wood); border-radius: 6px; padding: 10px 26px 8px;
+  box-shadow: 0 5px 0 var(--wood), 0 10px 22px rgba(0, 0, 0, 0.35); transition: transform 0.06s, box-shadow 0.06s, background 0.15s; }
+.btn:hover { background: var(--honey-hi); color: var(--ink); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood), 0 4px 10px rgba(0, 0, 0, 0.35); background: var(--hearth); color: var(--parchment); }
+.btn:focus-visible { outline: 3px solid var(--lamplight); outline-offset: 4px; }
+.btn-big { font-size: 32px; padding: 14px 36px 12px; }
+
+.fireflies i { position: absolute; z-index: 2; bottom: 70px; width: 4px; height: 4px; background: #fff1a0; border-radius: 1px;
+  box-shadow: 0 0 8px 3px rgba(255, 230, 120, 0.7); opacity: 0; animation: drift 9s ease-in-out infinite; }
+.fireflies i:nth-child(1) { left: 8%; animation-delay: 0s; }
+.fireflies i:nth-child(2) { left: 22%; bottom: 110px; animation-delay: -2s; }
+.fireflies i:nth-child(3) { left: 37%; animation-delay: -5s; }
+.fireflies i:nth-child(4) { left: 58%; bottom: 120px; animation-delay: -1s; }
+.fireflies i:nth-child(5) { left: 71%; animation-delay: -6.5s; }
+.fireflies i:nth-child(6) { left: 84%; bottom: 95px; animation-delay: -3.5s; }
+.fireflies i:nth-child(7) { left: 94%; animation-delay: -7.5s; }
+@keyframes drift {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(18px, -30px); opacity: 0.4; }
+  75% { opacity: 1; }
+  100% { transform: translate(-10px, -60px); opacity: 0; }
+}
+
+/* the pine wood at the foot of the sky, darkened to night (ansimuz, CC0) */
+.treeline { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 190px;
+  background: url("img/pines.png") repeat-x center bottom / auto 300px;
+  filter: brightness(0.32) saturate(0.7) hue-rotate(-10deg); image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+
+/* --- parchment panels --------------------------------------------------------------------- */
+
+main { max-width: 980px; margin: 0 auto; padding: 0 18px 110px; }
+
+.panel { position: relative; color: var(--ink); background: var(--parchment); border: 3px solid var(--wood); border-radius: 6px;
+  box-shadow: 0 4px 0 var(--wood-dark), 0 14px 34px rgba(0, 0, 0, 0.4), inset 0 0 0 3px var(--parchment-2); }
+.panel p { margin: 0 0 0.7em; }
+.panel p:last-child { margin-bottom: 0; }
+
+section { margin: 56px 0; }
+
+.letter { max-width: 760px; margin: -34px auto 0; padding: 34px 40px 30px; z-index: 3; transform: rotate(-0.4deg); }
+.letter h2 { text-align: center; }
+.letter .outlives { font-family: "Jersey 25", system-ui, sans-serif; font-size: 24px; color: var(--hearth); }
+
+.safe, .install, .made { max-width: 760px; margin-left: auto; margin-right: auto; padding: 30px 40px 28px 40px; }
+.side-icon { position: absolute; top: -20px; left: 28px; width: 50px; height: 50px; padding: 6px;
+  background: var(--honey); border: 3px solid var(--wood); border-radius: 6px; box-shadow: 0 3px 0 var(--wood-dark); }
+.safe h2, .install h2, .made h2 { margin-top: 10px; }
+.install ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.install li { margin-bottom: 0.35em; }
+.install li::marker { color: var(--hearth); font-family: "Jersey 25", system-ui, sans-serif; }
+.note { color: var(--muted); }
+.note strong { color: var(--ink); }
+.center { text-align: center; margin-top: 18px !important; }
+
+/* --- screenshots in wooden frames --------------------------------------------------------- */
+
+.frames { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+figure { margin: 0; text-align: center; }
+.phone { width: 250px; padding: 9px; background: var(--wood); border-radius: 22px;
+  box-shadow: inset 0 0 0 3px var(--wood-dark), 0 0 0 3px var(--honey), 0 18px 34px rgba(0, 0, 0, 0.5); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 14px; image-rendering: auto; }
+figure:nth-child(1) .phone { transform: rotate(-2deg); }
+figure:nth-child(3) .phone { transform: rotate(2deg); }
+figcaption { margin-top: 16px; font-size: 22px; color: var(--lamplight); }
+
+/* --- feature cards -------------------------------------------------------------------------- */
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px; }
+.cards li { padding: 22px 24px 20px; }
+.cards li:nth-child(odd) { transform: rotate(-0.5deg); }
+.cards li:nth-child(even) { transform: rotate(0.5deg); }
+.cards img { width: 51px; height: 51px; float: right; margin: -4px -4px 6px 10px; }
+.cards p { color: #4c3622; font-size: 21px; }
+
+/* --- the meadow, and the foot of the page --------------------------------------------------- */
+
+footer { position: relative; margin-top: 40px; text-align: center; }
+.meadow { position: relative; z-index: 5; height: 300px; margin-top: -150px; pointer-events: none;
+  background: url("img/meadow.png") repeat-x center bottom / auto 448px;
+  filter: brightness(0.45) saturate(0.75); image-rendering: pixelated; }
+.foot { background: #10151f; color: #b9a47e; padding: 22px 20px 34px; font-size: 19px; }
+.foot p { margin: 0 auto 8px; max-width: 760px; }
+.foot .credits { font-size: 17px; color: #8f7f62; }
+
+/* --- small screens and quiet ones ----------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  body { font-size: 21px; }
+  h1 { font-size: min(72px, 17vw); }
+  .tagline { font-size: 27px; }
+  h2 { font-size: 31px; }
+  .letter, .safe, .install, .made { padding: 28px 22px 24px; }
+  .letter { margin-top: -30px; }
+  .phone { width: 220px; }
+  .btn-big { font-size: 28px; padding: 12px 26px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .puff, .fireflies { display: none; }
+}
