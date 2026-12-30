@@ -151,10 +151,10 @@ section { margin: 56px 0; }
 .letter h2 { text-align: center; }
 .letter .outlives { font-family: "Jersey 25", system-ui, sans-serif; font-size: 24px; color: var(--hearth); }
 
-.safe, .install, .made { max-width: 760px; margin-left: auto; margin-right: auto; padding: 30px 40px 28px 40px; }
+.safe, .install, .counted, .made { max-width: 760px; margin-left: auto; margin-right: auto; padding: 30px 40px 28px 40px; }
 .side-icon { position: absolute; top: -20px; left: 28px; width: 50px; height: 50px; padding: 6px;
   background: var(--honey); border: 3px solid var(--wood); border-radius: 6px; box-shadow: 0 3px 0 var(--wood-dark); }
-.safe h2, .install h2, .made h2 { margin-top: 10px; }
+.safe h2, .install h2, .counted h2, .made h2 { margin-top: 10px; }
 .install ol { margin: 0 0 0.8em; padding-left: 1.3em; }
 .install li { margin-bottom: 0.35em; }
 .install li::marker { color: var(--hearth); font-family: "Jersey 25", system-ui, sans-serif; }
@@ -199,7 +199,7 @@ footer { position: relative; margin-top: 40px; text-align: center; }
   h1 { font-size: min(72px, 17vw); }
   .tagline { font-size: 27px; }
   h2 { font-size: 31px; }
-  .letter, .safe, .install, .made { padding: 28px 22px 24px; }
+  .letter, .safe, .install, .counted, .made { padding: 28px 22px 24px; }
   .letter { margin-top: -30px; }
   .phone { width: 220px; }
   .btn-big { font-size: 28px; padding: 12px 26px 10px; }

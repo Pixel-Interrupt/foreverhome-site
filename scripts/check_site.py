@@ -13,7 +13,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 KEEP = {b"IHDR", b"PLTE", b"tRNS", b"IDAT", b"IEND"}  # the picture, nothing about where it came from
 LOADS = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)""", re.I)
-LINK_OK = ("https://github.com/Pixel-Interrupt/", "https://assets.pixelinterrupt.nz/", "https://studio.pixelinterrupt.nz/")  # links people follow (an <a>), never something loaded
+LINK_OK = ("https://github.com/Pixel-Interrupt/", "https://assets.pixelinterrupt.nz/", "https://studio.pixelinterrupt.nz/", "https://get.pixelinterrupt.nz/")  # links people follow (an <a>), never something loaded
 
 
 def chunks(data: bytes):

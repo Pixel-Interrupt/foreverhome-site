@@ -9,10 +9,38 @@ or cookies.
 
 ## The Download button
 
-The button links to
+The button links to `https://get.pixelinterrupt.nz/?apk`, the counter below, which passes everyone on to
 `https://github.com/Pixel-Interrupt/foreverhome/releases/latest/download/foreverhome.apk`,
-so the page never needs editing for a new release. **Every release must upload its APK under
+so neither ever needs editing for a new release. **Every release must upload its APK under
 exactly that name, `foreverhome.apk`**, or the button breaks.
+
+## The download counter
+
+`counter/` is a small Cloudflare Worker with its own database. It answers one question: roughly how
+many people does the game reach?
+
+- **What it keeps:** for each day, how many internet addresses downloaded the game that hadn't yet that
+  month, and the same for each version. The same address downloading again is not counted again. An address isn't a person: a household shares one, and so can many
+  phones on one mobile network, so the number is a rough one.
+- **What isn't counted:** robots. Only the button's own link counts (`?apk`), followed by a web browser.
+- **How:** it makes a mark from the address and a random key (HMAC-SHA-256), and looks whether it has
+  that mark already. Our code never stores or logs the address. While the key exists, whoever holds
+  the database could work an address back out, so the marks and the key are deleted at the start of
+  each month, and the host's own copies of them are gone within a week after.
+- **Who else sees an address:** Cloudflare, which runs the counter, and GitHub, which holds the file.
+- **What it doesn't do:** cookies, scripts, advertising, or noting anything else about who is asking.
+  The game itself sends nothing.
+- **If the counting fails,** the download goes ahead uncounted. If the counter's address ever answers
+  with an error, use the page's link straight to GitHub, which is also there for anyone who'd rather
+  not be counted.
+
+To look after it: `counter/counts.sh` prints the counts for each month, which are kept for good. Never run `wrangler tail` on it, which would
+show addresses. A rate limit on its address, set at the host, keeps a flood from using up the day's
+requests. The database's id is never committed.
+
+```sh
+node --test counter/counter.test.mjs
+```
 
 ## Screenshots
 

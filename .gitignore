@@ -19,3 +19,6 @@ Thumbs.db
 *.tmp
 *.bak
 __pycache__/
+
+# The counter's host tool
+.wrangler*
