@@ -1,6 +1,6 @@
 # Foreverhome's brochure site
 
-One static page for Foreverhome, a homestead RPG for Android phones: what it is, a few
+One static page for Foreverhome, a medieval village simulator for Android phones: what it is, a few
 screenshots, and a button that downloads the latest release.
 
 Everything is in `site/`: `index.html`, `style.css`, the game's own typefaces, its icon, and a
